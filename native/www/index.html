@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Allergenius</title>
+<script>
+var SERVER_URL = "http://localhost:3100";
+// Shown when opening the server failed. A cold start can fail before the saved menu is reachable, so try once more; the flag stops a loop.
+if (!sessionStorage.retried) { sessionStorage.retried = 1; location.replace(SERVER_URL + '/start'); }
+</script>
+<body style="font:17px -apple-system,sans-serif;display:grid;place-items:center;height:100vh;margin:0;text-align:center"><p>Allergenius can't reach the server.<br>Check the wifi and open the app again.</p>

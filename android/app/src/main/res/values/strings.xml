@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Allergenius</string>
+    <string name="title_activity_main">Allergenius</string>
+    <string name="package_name">com.allergenius.app</string>
+    <string name="custom_url_scheme">com.allergenius.app</string>
+</resources>

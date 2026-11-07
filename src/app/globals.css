@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-newsreader);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-ink: var(--brand-ink);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-brand: var(--on-brand);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-ink: var(--danger-ink);
+  --color-danger-line: var(--danger-line);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-warn-ink: var(--warn-ink);
+  --color-warn-line: var(--warn-line);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-info-ink: var(--info-ink);
+  --color-info-line: var(--info-line);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-ok-ink: var(--ok-ink);
+  --color-ok-line: var(--ok-line);
+}
+
+:root, [data-theme=light] {
+  color-scheme: light;
+  --paper: #f7f7f8; --surface: #ffffff; --subtle: #f0f0f2;
+  --ink: #18181b; --muted: #62626b; --line: #e4e4e8; --line-strong: #cfcfd6;
+  --danger: #c92a2a; --danger-soft: #fdf1f0; --danger-ink: #9b1c1c; --danger-line: #f5c8c4;
+  --warn: #d98a0b; --warn-soft: #fdf7e9; --warn-ink: #7a4508; --warn-line: #f1dba6;
+  --info: #1d7fc4; --info-soft: #eff6fb; --info-ink: #124e78; --info-line: #c4ddef;
+  --ok: #24864a; --ok-soft: #eff7f1; --ok-ink: #17592f; --ok-line: #c3e2cc;
+}
+
+/* The inline script in layout.tsx sets data-theme from the saved choice, or the system setting. */
+[data-theme=dark] {
+  color-scheme: dark;
+  --paper: #111113; --surface: #19191c; --subtle: #232327;
+  --ink: #f4f4f5; --muted: #a1a1aa; --line: #2c2c31; --line-strong: #46464e;
+  --danger: #e5484d; --danger-soft: #2a1515; --danger-ink: #f6a9a6; --danger-line: #5e2323;
+  --warn: #e5a12a; --warn-soft: #29200f; --warn-ink: #f3cf85; --warn-line: #5b4317;
+  --info: #4aa3e0; --info-soft: #11202b; --info-ink: #9fcdf0; --info-line: #1d4562;
+  --ok: #3fae66; --ok-soft: #12221a; --ok-ink: #9ad7ad; --ok-line: #1f4b30;
+}
+
+/* A restaurant's two accent colours arrive as --a1/--a2 (inline style on a [data-brand] wrapper; defaults here).
+   Everything else is derived, so any colour a client picks stays readable: text versions are pushed dark on light
+   paper and light on dark paper, and text on a filled button flips to black or white by the fill's lightness.
+   Derivations are declared wherever --a1 can change, because a custom property computes where it is declared. */
+:root, [data-theme], [data-brand] {
+  --a1: #18181b; --a2: #52525b;
+  --brand: var(--a1);
+  --brand-ink: oklch(from var(--a1) min(l, 0.48) c h);
+  --brand-soft: color-mix(in oklch, var(--a1) 12%, var(--surface));
+  --accent: var(--a2);
+  --accent-ink: oklch(from var(--a2) min(l, 0.5) c h);
+  --accent-soft: color-mix(in oklch, var(--a2) 12%, var(--surface));
+  --brand-hover: oklch(from var(--brand) calc(l - 0.06) c h);
+  --on-brand: oklch(from var(--brand) clamp(0, (0.68 - l) * 1000, 1) 0 0);
+}
+[data-theme=dark], [data-theme=dark] [data-brand] {
+  /* With no client colors, the app is plain ink on paper in both modes. */
+  --a1: #f4f4f5; --a2: #a1a1aa;
+  --brand: oklch(from var(--a1) max(l, 0.5) c h);
+  --brand-ink: oklch(from var(--a1) max(l, 0.8) c h);
+  --brand-soft: color-mix(in oklch, var(--a1) 24%, var(--surface));
+  --accent-ink: oklch(from var(--a2) max(l, 0.8) c h);
+  --accent-soft: color-mix(in oklch, var(--a2) 24%, var(--surface));
+  --brand-hover: oklch(from var(--brand) calc(l + 0.06) c h);
+}
+[data-theme] { background: var(--paper); color: var(--ink); }
+
+body { background: var(--paper); color: var(--ink); caret-color: var(--brand); scrollbar-color: var(--line-strong) transparent; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+input[type=radio], input[type=checkbox] { accent-color: var(--brand); width: 1rem; height: 1rem; flex-shrink: 0; }
+/* In the base layer so a field's own focus style can replace it. */
+@layer base { :focus-visible { outline: 2px solid var(--brand-ink); outline-offset: 2px; } }
+::selection { background: var(--brand-soft); }
+
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full border border-line-strong bg-surface px-4 py-2 text-sm font-medium tracking-[0.01em] transition-[background-color,border-color,transform] duration-200 hover:border-ink/40 hover:bg-subtle active:scale-[0.98] disabled:opacity-50; }
+@utility btn-primary { @apply btn border-brand bg-brand text-on-brand shadow-[0_1px_0_rgb(255_255_255/0.12)_inset,0_6px_16px_-8px_rgb(24_24_27/0.5)] hover:border-brand-hover hover:bg-brand-hover active:bg-brand-hover; }
+@utility btn-danger { @apply btn border-danger-line text-danger-ink hover:bg-danger-soft; }
+@utility input { @apply w-full rounded-xl border border-line bg-paper/60 px-3.5 py-2.5 text-base outline-none transition placeholder:text-muted/70 hover:border-line-strong focus:border-brand focus:bg-surface focus:ring-3 focus:ring-brand-soft; }
+@utility label { @apply mb-1.5 block text-xs font-medium uppercase tracking-[0.12em] text-muted; }
+@utility card { @apply rounded-2xl border border-line bg-surface p-6 shadow-[0_1px_2px_rgb(24_24_27/0.04),0_12px_32px_-20px_rgb(24_24_27/0.18)]; }
+@utility h1 { @apply font-serif text-3xl font-normal tracking-tight sm:text-4xl; }
+@utility h2 { @apply font-serif text-lg font-medium; }
+@utility hint { @apply text-sm text-muted; }
+@utility link { @apply font-medium text-brand-ink underline decoration-brand-ink/30 underline-offset-4 hover:decoration-brand-ink; }
+@utility pill { @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium; }

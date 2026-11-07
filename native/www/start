@@ -1,0 +1,1 @@
+Capacitor's iOS shell refuses to launch unless a local file exists at server.appStartPath. The app itself loads /start from the server.
